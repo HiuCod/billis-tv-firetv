@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'at.billi.tv'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'at.billi.tv'
+        minSdk 22
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            // Fester Schlüssel, damit spätere Versionen über die alte installiert werden können.
+            storeFile file('release.keystore')
+            storePassword 'billistv'
+            keyAlias 'billi'
+            keyPassword 'billistv'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
